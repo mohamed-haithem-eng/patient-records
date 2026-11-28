@@ -43,7 +43,7 @@ class PatientRegistry:
     def add(self, patient):
         """ ----- type check ----- """
         if (not isinstance(patient.name, str) or
-            type(patient.age) is not int,
+            type(patient.age) is not int or
             not isinstance(patient.diagnosis, str)):
             return False
 
