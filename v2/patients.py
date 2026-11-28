@@ -49,8 +49,8 @@ class PatientRegistry:
 
         if patient.age <1 or patient.age > 120:
             return False
-            
-        if not patient.name.strip() or patient.diagnosis.strip():
+
+        if not patient.name.strip() or not patient.diagnosis.strip():
             return False
 
         """ ----- duplicate check ----- """
