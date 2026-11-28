@@ -41,12 +41,15 @@ class PatientRegistry:
         self._id = 1
 
     def add(self, patient):
-
+        """ ----- type check ----- """
         if (not isinstance(patient.name, str) or
             not isinstance(patient.age, int) or
             not isinstance(patient.diagnosis, str)):
             return False
-        
+        """ ----- age check  ----- """
+        if Patient.age <1 or patient.age > 120:
+            return False
+
         """ ----- duplicate check ----- """
         for p in self._patients.values():
             if p.to_dict() == patient.to_dict():
@@ -63,9 +66,9 @@ class PatientRegistry:
 
         print("\n","="*10," Patients List ","="*10,sep="")
         for id,p in self._patients.items():
-            print("="*10)
             print(f"id: {id}\nname: {p.name}\nage: {p.age}\ndiagnosis: {p.diagnosis}")
-        print("="*35)  
+        print("="*35)
+        return True  
 
     def find(self,id:int):
         return self._patients.get(id, False)
@@ -90,32 +93,41 @@ class PatientRegistry:
         try:
             with open("patients.json","r",encoding="utf-8") as file:
                 content = file.read().strip()
-
+        # file check
         except FileNotFoundError:
             return True
-
+        # content check
         if not content:
             return True
+        # data check    
         try:
-            data = json.loads(content)
+            data = json.loads(content) # data = [ {key-> name,age diagnosis,id} ]
         except json.JSONDecodeError:
             return False
+        
+        keys = {"name","age","diagnosis","id"} 
+        
+        # load data in the memory
         self._patients = {}
-        for d in data:
-            self._patients[d["id"]] = Patient.from_dict(d)
+        for p in data:
+
+            #dict check
+            if not isinstance(p,dict):
+                return False
+
+            # key check in data
+            if p.keys() != keys:
+                return False
+            
+            self._patients[p["id"]] = Patient.from_dict(p)
+            # ex: Patient._patients[1] = Patient.from_dict(ahmed) 
+            # ahmed it was dict then convert to obj: Patient(ahmed,18,fever)
+
         self._id = max(self._patients, default=0) + 1
         return True
        
-p1 = Patient("mohamed",15,"E")
-p2 = Patient("gana",35,"x")
-
 if __name__ == "__main__":
     reg = PatientRegistry()
     if not reg.load():
         print("patients.json is corrupted. Fix or delete it, then run again.")
         raise SystemExit
-    reg.add(p1)
-    reg.add(p2)
-    reg.save()
-    reg.load()
-    reg.show()
