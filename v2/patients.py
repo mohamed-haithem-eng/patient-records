@@ -43,11 +43,14 @@ class PatientRegistry:
     def add(self, patient):
         """ ----- type check ----- """
         if (not isinstance(patient.name, str) or
-            not isinstance(patient.age, int) or
+            type(patient.age) is not int,
             not isinstance(patient.diagnosis, str)):
             return False
-        """ ----- age check  ----- """
+
         if patient.age <1 or patient.age > 120:
+            return False
+            
+        if not patient.name.strip() or patient.diagnosis.strip():
             return False
 
         """ ----- duplicate check ----- """
