@@ -47,7 +47,7 @@ class PatientRegistry:
             not isinstance(patient.diagnosis, str)):
             return False
         """ ----- age check  ----- """
-        if Patient.age <1 or patient.age > 120:
+        if patient.age <1 or patient.age > 120:
             return False
 
         """ ----- duplicate check ----- """
@@ -104,26 +104,37 @@ class PatientRegistry:
             data = json.loads(content) # data = [ {key-> name,age diagnosis,id} ]
         except json.JSONDecodeError:
             return False
-        
+        # data must be a list
+        if not isinstance (data,list):
+            return False
+
         keys = {"name","age","diagnosis","id"} 
-        
-        # load data in the memory
-        self._patients = {}
+        temp = {}
+
         for p in data:
-
-            #dict check
-            if not isinstance(p,dict):
+            # dict + key check
+            if not isinstance(p,dict) or p.keys() != keys :
                 return False
-
-            # key check in data
-            if p.keys() != keys:
-                return False
+           
+            # pull data from patient
+            pid,name,age,diagnosis = p["id"],p["name"],p["age"],p["diagnosis"]
             
-            self._patients[p["id"]] = Patient.from_dict(p)
+            # type check
+            if type(pid) is not int or pid <1 or pid in temp:
+                return False
+            if type(age) is not int or age < 1 or age > 120:
+                return False
+            if not isinstance(name,str) or not name.strip():
+                return False
+            if not isinstance(diagnosis,str) or not diagnosis.strip():
+                return False
+
+            temp[pid] = Patient.from_dict(p)    
+            
             # ex: Patient._patients[1] = Patient.from_dict(ahmed) 
             # ahmed it was dict then convert to obj: Patient(ahmed,18,fever)
-
-        self._id = max(self._patients, default=0) + 1
+        self._patients = temp
+        self._id = max(temp, default=0) + 1
         return True
        
 if __name__ == "__main__":
