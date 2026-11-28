@@ -2,8 +2,8 @@
 
 # 🏥 Patient Records
 
-**A command-line patient records manager in Python, built stage by stage:
-from plain functions, to classes and tests, to data analysis.**
+**A Python command-line application for managing fictional patient records,  
+evolving from procedural programming to OOP, database storage, and data analysis.**
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![Stage](https://img.shields.io/badge/Stage%202-in%20progress-orange)
@@ -13,112 +13,152 @@ from plain functions, to classes and tests, to data analysis.**
 
 </div>
 
-> ⚠️ **Data disclaimer:** every record in this project is fake. No real patient
-> data is used, stored, or should ever be added.
+> ⚠️ **Data disclaimer:** This project is for learning purposes only. All patient
+> records must be fictional. Never use real patient information in this repository.
 
 ## 📑 Table of contents
 
 - [Why this project](#-why-this-project)
-- [Status](#-status)
+- [Project status](#-project-status)
 - [Features](#-features)
-- [Quick start](#-quick-start)
+- [Getting started](#-getting-started)
 - [Example session](#-example-session)
-- [Project layout](#-project-layout)
+- [Project structure](#-project-structure)
+- [Data and privacy](#-data-and-privacy)
 - [Tests](#-tests)
 - [Roadmap](#-roadmap)
 - [About](#-about)
 
 ## 🎯 Why this project
 
-I'm learning Python, maths, Machine Learning and Deep Learning with a focus on
-medical data. Instead of isolated exercises, I'm growing **one project** through
-three stages, so each new skill is applied to code I already understand.
-Earlier versions are kept in the repo to keep the progress visible.
+Patient Records is a hands-on Python learning project built around one evolving
+application rather than separate, disconnected exercises.
 
-## 🚦 Status
+The project applies programming fundamentals, object-oriented programming,
+data persistence, and validation to a practical record-management scenario.
+The next stages will introduce SQLite and basic data analysis using generated
+fictional records.
+
+Earlier versions are kept in the repository to make the development process
+and progress visible.
+
+## 🚦 Project status
 
 | Stage | Focus | State |
 |---|---|---|
-| 1. CLI (`v1/`) | Functions, dicts, input validation, JSON persistence | ✅ Done |
-| 2. OOP + tests (`v2/`) | `Patient` class, registry, inheritance, `pytest` | 🔨 In progress |
-| 3. Data analysis | `pandas` + `matplotlib` on 50 generated fake patients | 📋 Planned |
+| 1. Procedural CLI (`v1/`) | Functions, dictionaries, input validation, JSON persistence | ✅ Completed |
+| 2. OOP application (`v2/`) | `Patient` class, registry, menu, JSON persistence | 🔨 In progress |
+| 3. Database storage | SQLite integration and database operations | 📋 Planned |
+| 4. Data analysis | CSV export and analysis of generated fictional records | 📋 Planned |
 
 ## ✨ Features
 
-**🖥️ v1: terminal app**
-- ➕ Add, 🔍 search, 🗑️ delete and 📋 list patients from a menu loop
-- 🛡️ Input validation: non-empty names, age must be an integer from 1 to 120
-- 💾 Saved to `patients.json` and reloaded on start
-- 🧯 Handles a missing or empty data file; a corrupted one exits with a clear message
+**🖥️ v1: Procedural command-line application**
+- ➕ Add, 🔍 search, 🗑️ delete, and 📋 list patient records
+- 🛡️ Basic input validation, including age limits from 1 to 120
+- 💾 Save records to `patients.json` and load them when the application starts
+- Handles missing, empty, and corrupted JSON files
 
-**🧱 v2: rewrite with classes (in progress)**
-- `Patient` class with `__init__` and `__str__`
-- `to_dict()` / `from_dict()` to convert between objects and JSON-ready dicts
+**🧱 v2: Object-oriented application (in progress)**
+- `Patient` class to represent an individual patient
+- `to_dict()` and `from_dict()` for converting between objects and dictionaries
+- Initial `PatientRegistry` implementation for managing patient records
+- Menu-based CLI for adding, showing, searching, and deleting records
+- JSON persistence with checks when loading stored records
+- Input validation for the main patient fields
 
-## 🚀 Quick start
+The v2 implementation is still being developed and has not yet been covered
+by an automated test suite.
 
-Requires Python 3.10+ and no external packages.
+## 🚀 Getting started
+
+### Requirements
+
+- Python 3.10 or later
+- No external packages are currently required
+
+### Clone the repository
 
 ```bash
 git clone https://github.com/mohamed-haithem-eng/patient-records.git
-cd patient-records/v1
-python cli.py
+cd patient-records
 ```
 
-> 💡 `patients.json` is created in the folder you run the program from. It is
-> git-ignored on purpose, so local data never gets committed.
+### Run v2 (current version)
+
+```bash
+python v2/app.py
+```
+
+### Run v1 (previous version)
+
+```bash
+python v1/cli.py
+```
+
+> 💡 The application creates or reads `patients.json` in the current working
+> directory. This file is excluded from Git so local runtime data is not
+> committed to the repository.
 
 ## 🧪 Example session
 
-```text
-====|Patient Menu|====
-1 Add
-2 Search
-3 Delete
-4 List
-5 Exit
-Enter Num: 4
+The following is an example of the v2 menu:
 
- ====================  patients list: 2 ====================
-1.  name: jon
-    age: 33
-    diagnosis: diabetes
-============================================================
-2.  name: sara
-    age: 41
-    diagnosis: asthma
-============================================================
+```text
+1 - add
+2 - show
+3 - search
+4 - delete
+5 - exit
+
+=====> Enter num:
 ```
 
-## 🗂️ Project layout
+## 🗂️ Project structure
 
 ```text
 patient-records/
 ├── v1/
-│   ├── cli.py         # menu, user input, validation
-│   └── patients.py    # add / search / delete / list, JSON save and load
+│   ├── cli.py         # Menu and user interaction
+│   └── patients.py    # Patient operations and JSON persistence
 ├── v2/
-│   └── patients.py    # Patient class (registry and tests coming)
+│   ├── app.py         # Menu and application flow
+│   └── patients.py    # Patient model, registry, and JSON persistence
 ├── .gitignore
 └── README.md
 ```
 
+## 🔒 Data and privacy
+
+This is an educational project, not a clinical system.
+
+- Use fictional or generated records only.
+- Do not add real patient names, diagnoses, contact details, or identifiers.
+- Local `patients.json` files are excluded from version control.
+
 ## ✅ Tests
 
-Not added yet. `pytest` tests for `Patient` and the registry are planned for
-Stage 2; this section will get the exact command when they land.
+An automated test suite has not been added yet. Testing the application and
+covering validation, registry operations, and data persistence are part of the
+next development steps.
 
 ## 🗺️ Roadmap
 
-- [x] CLI with menu and validation
-- [x] JSON persistence
-- [x] `Patient` class with `to_dict` / `from_dict`
-- [ ] `PatientRegistry` (add, find, remove, all) and a menu that uses it
-- [ ] `Person` base class with `Patient` and `Doctor` subclasses
-- [ ] `pytest` suite, including edge cases (empty list, duplicates, negative age)
-- [ ] Generated `patients.csv` and a `pandas` analysis with charts
+- [x] Build the initial command-line application in `v1/`
+- [x] Add JSON-based data persistence
+- [x] Introduce the `Patient` class and object serialization
+- [x] Create the initial `PatientRegistry` and v2 menu structure
+- [ ] Complete and verify v2 validation and registry behavior
+- [ ] Add automated tests
+- [ ] Replace JSON persistence with SQLite
+- [ ] Add CSV export
+- [ ] Perform basic data analysis and create visualizations using fictional data
 
 ## 👤 About
 
-A learning project by **Mohamed**, part of a self-paced path through Python,
-maths, Machine Learning and Deep Learning, with a focus on medical data.
+A personal learning project by **Mohamed**, focused on building practical
+Python skills through application development, database fundamentals, and
+data analysis.
+
+The goal is to keep improving one project step by step while maintaining
+clear, safe, and reproducible development practices.
