@@ -18,4 +18,10 @@ env/
 
 # Local runtime data (fake or not, never commit it)
 patients.json
+patients1.json
 .DS_Store
+.db
+.sqlite
+.sqlite3
+.tmp
+.bak
