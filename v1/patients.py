@@ -40,7 +40,7 @@ def delete_patient(name):
         
     print(f"Deleted patient: {name}")
 
-file_name = "patients.json"
+file_name = "patients1.json"
 
 def load_patient():
     try:
