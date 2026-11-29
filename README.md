@@ -56,7 +56,7 @@ and progress visible.
 **🖥️ v1: Procedural command-line application**
 - ➕ Add, 🔍 search, 🗑️ delete, and 📋 list patient records
 - 🛡️ Basic input validation, including age limits from 1 to 120
-- 💾 Save records to `patients.json` and load them when the application starts
+- 💾 Save records to `patients1.json` and load them when the application starts
 - Handles missing, empty, and corrupted JSON files
 
 **🧱 v2: Object-oriented application (in progress)**
@@ -96,9 +96,9 @@ python v2/app.py
 python v1/cli.py
 ```
 
-> 💡 The application creates or reads `patients.json` in the current working
-> directory. This file is excluded from Git so local runtime data is not
-> committed to the repository.
+> 💡 Each version uses a separate local json file:
+> - v1 uses `patients1.json`
+> - v2 uses `patients.json`
 
 ## 🧪 Example session
 
@@ -134,7 +134,7 @@ This is an educational project, not a clinical system.
 
 - Use fictional or generated records only.
 - Do not add real patient names, diagnoses, contact details, or identifiers.
-- Local `patients.json` files are excluded from version control.
+- Local `patients.json` and `patients1.json` files are excluded from version control.
 
 ## ✅ Tests
 
