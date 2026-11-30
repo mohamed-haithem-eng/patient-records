@@ -21,11 +21,14 @@ def main():
             break
         
         # ---add---
-        if choice == 1: 
+        if choice == 1:
+            print("note! Name must be string not 123 or wrong valid") 
             while True: # name
                 name = input("Enter name: ").strip()
                 if not name:
                     print("plz Enter name")
+                elif name.isdigit():
+                    print("Name coannot contain num only")
                 else:
                     break
             
@@ -44,6 +47,8 @@ def main():
                 diagnosis = input("Enter diagnosis: ").strip()
                 if not diagnosis:
                     print("plz Enter diagnosis")
+                elif diagnosis.isdigit():
+                    print("Diagnosis coannot contain num only")
                 else:
                     break
             
